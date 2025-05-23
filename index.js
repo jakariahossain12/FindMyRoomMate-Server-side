@@ -29,6 +29,14 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
       await client.connect();
       
+      const dbCollection = client.db("RoomMateFinderDbUser").collection("userPost")
+
+
+      app.post('/user-post',async (req, res) => {
+          const userPost = req.body;
+          const result = await dbCollection.insertOne(userPost);
+          res.send(result)
+      })
 
 
 
