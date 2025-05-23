@@ -39,10 +39,16 @@ async function run() {
       })
 
       app.get('/user-post', async (req, res) => {
-          const getPost = dbCollection.find();
+          const getPost = dbCollection.find().limit(6);
           const result = await getPost.toArray();
           res.send(result)
       })
+
+      app.get("/user-post-all", async (req, res) => {
+        const getPost = dbCollection.find();
+        const result = await getPost.toArray();
+        res.send(result);
+      });
 
 
 
