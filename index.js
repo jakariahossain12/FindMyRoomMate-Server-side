@@ -38,6 +38,12 @@ async function run() {
           res.send(result)
       })
 
+      app.get('/user-post', async (req, res) => {
+          const getPost = dbCollection.find();
+          const result = await getPost.toArray();
+          res.send(result)
+      })
+
 
 
 
