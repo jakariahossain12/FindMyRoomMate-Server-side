@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 const app = express();
 const cors = require("cors")
@@ -49,6 +49,13 @@ async function run() {
         const result = await getPost.toArray();
         res.send(result);
       });
+    
+    app.get("/user-post/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await dbCollection.findOne(query);
+      res.send(result)
+    })
 
 
 
