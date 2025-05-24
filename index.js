@@ -64,6 +64,24 @@ async function run() {
       res.send(result)
     })
 
+    app.patch("/user-post/:id", async (req, res) => {
+      const id = req.params.id;
+      const {like} = req.body;
+      const filter = { _id: new ObjectId(id) };
+
+      const upDateDog = {
+        $set: {
+          like:like
+        }
+      }
+      const result = await dbCollection.updateOne(filter,upDateDog)
+      
+      res.send(result);
+    });
+
+
+
+
     app.delete("/user-post/:id", async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
