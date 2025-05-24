@@ -56,6 +56,13 @@ async function run() {
       const result = await dbCollection.findOne(query);
       res.send(result)
     })
+    app.get("/user-post-email/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = {email: email };
+      // const getPost = ;
+      const result = await dbCollection.find(query).toArray()
+      res.send(result)
+    })
 
 
 
